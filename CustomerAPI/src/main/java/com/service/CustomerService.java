@@ -6,6 +6,8 @@ import org.springframework.stereotype.Service;
 
 import com.model.Customer;
 import com.repository.CustomerRepository;
+import org.springframework.security.access.prepost.PreAuthorize;
+
 
 @Service
 public class CustomerService {
@@ -33,6 +35,7 @@ public class CustomerService {
 				return repo.save(c);
 		}
 
+		@PreAuthorize("hasRole('ADMIN')")
 		public void delete(Integer id) {
 				repo.deleteById(id);
 		}

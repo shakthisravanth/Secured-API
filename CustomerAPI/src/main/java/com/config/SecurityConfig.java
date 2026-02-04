@@ -30,7 +30,15 @@ public class SecurityConfig {
                                                 .roles("ADMIN")
                                                 .build();
 
-                return new InMemoryUserDetailsManager(user, admin);
+                UserDetails test =
+                                User.withDefaultPasswordEncoder()
+                                                .username("test")
+                                                .password("test")
+                                                .roles("TEST")
+                                                .build();
+
+                //return new InMemoryUserDetailsManager(user, admin);
+                return new InMemoryUserDetailsManager(user, admin, test);
         }
 
         @Bean
@@ -40,7 +48,7 @@ public class SecurityConfig {
                                         .requestMatchers("/customers/*").hasRole("ADMIN")
                                         .anyRequest().authenticated()
                                         ).httpBasic();
-                                        
+
                         return http.build();
         }
 }

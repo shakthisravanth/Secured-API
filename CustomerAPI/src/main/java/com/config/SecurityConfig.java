@@ -33,17 +33,14 @@ public class SecurityConfig {
                 return new InMemoryUserDetailsManager(user, admin);
         }
 
-		@Bean
-		public SecurityFilterChain filterChain(HttpSecurity http)
-						throws Exception {
-
-				http
-						.csrf().disable()
-						.authorizeHttpRequests(auth -> auth
-										.anyRequest().authenticated()
-						)
-						.httpBasic();
-
-				return http.build();
-		}
+        @Bean
+        public SecurityFilterChain filterChain(HttpSecurity http)throws Exception {
+                http .csrf().disable().authorizeHttpRequests(auth -> auth 
+                                        .requestMatchers("/customers").hasAnyRole("USER","ADMIN")
+                                        .requestMatchers("/customers/*").hasRole("ADMIN")
+                                        .anyRequest().authenticated()
+                                        ).httpBasic();
+                                        
+                        return http.build();
+        }
 }

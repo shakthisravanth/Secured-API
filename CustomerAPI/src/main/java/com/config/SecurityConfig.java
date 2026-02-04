@@ -13,18 +13,25 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 @Configuration
 public class SecurityConfig {
 
-		@Bean
-		public InMemoryUserDetailsManager userDetailsService() {
+        @Bean
+        public InMemoryUserDetailsManager userDetailsService() {
 
-				UserDetails user =
-								User.withDefaultPasswordEncoder()
-												.username("admin")
-												.password("1234")
-												.roles("USER")
-												.build();
+                UserDetails user =
+                                User.withDefaultPasswordEncoder()
+                                                .username("user")
+                                                .password("1234")
+                                                .roles("USER")
+                                                .build();
 
-				return new InMemoryUserDetailsManager(user);
-		}
+                UserDetails admin =
+                                User.withDefaultPasswordEncoder()
+                                                .username("admin")
+                                                .password("1234")
+                                                .roles("ADMIN")
+                                                .build();
+
+                return new InMemoryUserDetailsManager(user, admin);
+        }
 
 		@Bean
 		public SecurityFilterChain filterChain(HttpSecurity http)

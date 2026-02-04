@@ -9,6 +9,8 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+import com.security.CustomAccessDeniedHandler;
+import com.security.CustomAuthEntryPoint;
 
 @Configuration
 public class SecurityConfig {
@@ -43,12 +45,10 @@ public class SecurityConfig {
 
         @Bean
         public SecurityFilterChain filterChain(HttpSecurity http)throws Exception {
-                http .csrf().disable().authorizeHttpRequests(auth -> auth 
-                                        .requestMatchers("/customers").hasAnyRole("USER","ADMIN")
-                                        .requestMatchers("/customers/*").hasRole("ADMIN")
-                                        .anyRequest().authenticated()
-                                        ).httpBasic();
+            http.csrf().disable().authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+            .exceptionHandling(ex -> ex.accessDeniedHandler(new CustomAccessDeniedHandler()).authenticationEntryPoint(new CustomAuthEntryPoint()))
+            .httpBasic();
 
-                        return http.build();
+            return http.build();
         }
 }
